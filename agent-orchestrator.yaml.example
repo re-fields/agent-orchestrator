@@ -39,6 +39,13 @@ projects:
     # tracker:
     #   plugin: linear
     #   teamId: "your-team-id"
+    #
+    # Jira Cloud tracker:
+    # tracker:
+    #   plugin: jira
+    #   baseUrl: "https://yourteam.atlassian.net"
+    #   email: "you@company.com"
+    #   apiTokenEnvVar: "JIRA_API_TOKEN"   # env var holding your API token (default)
 
     # SCM webhook acceleration (optional)
     # scm:

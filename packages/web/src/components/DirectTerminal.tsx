@@ -393,8 +393,8 @@ export function DirectTerminal({
             }
           };
 
-          websocket.onerror = (event) => {
-            console.error("[DirectTerminal] WebSocket error:", event);
+          websocket.onerror = () => {
+            console.error("[DirectTerminal] WebSocket error connecting to:", wsUrl);
           };
 
           websocket.onclose = (event) => {

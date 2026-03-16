@@ -40,6 +40,7 @@ import pluginAgentClaudeCode from "@composio/ao-plugin-agent-claude-code";
 import pluginWorkspaceWorktree from "@composio/ao-plugin-workspace-worktree";
 import pluginScmGithub from "@composio/ao-plugin-scm-github";
 import pluginTrackerGithub from "@composio/ao-plugin-tracker-github";
+import pluginTrackerJira from "@composio/ao-plugin-tracker-jira";
 
 export interface Services {
   config: OrchestratorConfig;
@@ -80,6 +81,7 @@ async function initServices(): Promise<Services> {
   registry.register(pluginWorkspaceWorktree);
   registry.register(pluginScmGithub);
   registry.register(pluginTrackerGithub);
+  registry.register(pluginTrackerJira);
 
   const sessionManager = createSessionManager({ config, registry });
 

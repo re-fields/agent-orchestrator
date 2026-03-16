@@ -118,7 +118,7 @@ export function createDirectTerminalServer(tmuxPath?: string): DirectTerminalSer
         outcome: "failure",
         reason: "Missing session parameter",
       });
-      ws.close(1008, "Missing session parameter");
+      ws.close(4001, "Missing session parameter");
       return;
     }
 
@@ -131,7 +131,7 @@ export function createDirectTerminalServer(tmuxPath?: string): DirectTerminalSer
         sessionId,
         reason: "Invalid session ID",
       });
-      ws.close(1008, "Invalid session ID");
+      ws.close(4001, "Invalid session ID");
       return;
     }
 
@@ -146,7 +146,7 @@ export function createDirectTerminalServer(tmuxPath?: string): DirectTerminalSer
         sessionId,
         reason: "Session not found",
       });
-      ws.close(1008, "Session not found");
+      ws.close(4004, "Session not found");
       return;
     }
 

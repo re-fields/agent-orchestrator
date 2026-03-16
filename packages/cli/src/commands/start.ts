@@ -237,6 +237,7 @@ async function startDashboard(
     cwd: webDir,
     stdio: "inherit",
     detached: false,
+    shell: true,
     env,
   });
 

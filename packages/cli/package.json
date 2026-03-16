@@ -43,6 +43,7 @@
     "@composio/ao-plugin-scm-github": "workspace:*",
     "@composio/ao-plugin-terminal-web": "workspace:*",
     "@composio/ao-plugin-tracker-github": "workspace:*",
+    "@composio/ao-plugin-tracker-jira": "workspace:*",
     "@composio/ao-plugin-workspace-clone": "workspace:*",
     "@composio/ao-plugin-workspace-worktree": "workspace:*",
     "chalk": "^5.4.0",

@@ -269,7 +269,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Missing session");
   });
 
@@ -278,7 +278,7 @@ describe("WebSocket connection validation", () => {
     const result = await waitForWsClose(ws);
 
     // URL searchParams.get("session") returns "" for ?session=, which is falsy
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Missing session");
   });
 
@@ -286,7 +286,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=../../../etc/passwd`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -294,7 +294,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=test;rm%20-rf%20/`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -302,7 +302,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=test$(whoami)`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -310,7 +310,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=test%60id%60`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -318,7 +318,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=test|cat%20/etc/passwd`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -326,7 +326,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=ao/15`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -334,7 +334,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=ao%2015`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4001);
     expect(result.reason).toContain("Invalid session ID");
   });
 
@@ -342,7 +342,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=ao-nonexistent-999`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4004);
     expect(result.reason).toContain("Session not found");
   });
 
@@ -351,7 +351,7 @@ describe("WebSocket connection validation", () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws?session=definitely-not-real-${Date.now()}`);
     const result = await waitForWsClose(ws);
 
-    expect(result.code).toBe(1008);
+    expect(result.code).toBe(4004);
     expect(result.reason).toContain("Session not found");
   });
 });
@@ -570,7 +570,7 @@ describe("hash-prefixed session resolution", () => {
       const ws = new WebSocket(`ws://localhost:${port}/ws?session=${session1}`);
       const result = await waitForWsClose(ws);
 
-      expect(result.code).toBe(1008);
+      expect(result.code).toBe(4004);
       expect(result.reason).toContain("Session not found");
     } finally {
       try {
