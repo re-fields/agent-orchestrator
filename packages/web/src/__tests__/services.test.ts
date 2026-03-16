@@ -7,11 +7,9 @@ const {
   mockRegistry,
   tmuxPlugin,
   claudePlugin,
-  opencodePlugin,
   worktreePlugin,
   scmPlugin,
   trackerGithubPlugin,
-  trackerLinearPlugin,
 } = vi.hoisted(() => {
   const mockLoadConfig = vi.fn();
   const mockRegister = vi.fn();
@@ -31,11 +29,9 @@ const {
     mockRegistry,
     tmuxPlugin: { manifest: { name: "tmux" } },
     claudePlugin: { manifest: { name: "claude-code" } },
-    opencodePlugin: { manifest: { name: "opencode" } },
     worktreePlugin: { manifest: { name: "worktree" } },
     scmPlugin: { manifest: { name: "github" } },
     trackerGithubPlugin: { manifest: { name: "github" } },
-    trackerLinearPlugin: { manifest: { name: "linear" } },
   };
 });
 
@@ -59,11 +55,9 @@ vi.mock("@composio/ao-core", () => ({
 
 vi.mock("@composio/ao-plugin-runtime-tmux", () => ({ default: tmuxPlugin }));
 vi.mock("@composio/ao-plugin-agent-claude-code", () => ({ default: claudePlugin }));
-vi.mock("@composio/ao-plugin-agent-opencode", () => ({ default: opencodePlugin }));
 vi.mock("@composio/ao-plugin-workspace-worktree", () => ({ default: worktreePlugin }));
 vi.mock("@composio/ao-plugin-scm-github", () => ({ default: scmPlugin }));
 vi.mock("@composio/ao-plugin-tracker-github", () => ({ default: trackerGithubPlugin }));
-vi.mock("@composio/ao-plugin-tracker-linear", () => ({ default: trackerLinearPlugin }));
 
 describe("services", () => {
   beforeEach(() => {
@@ -91,12 +85,12 @@ describe("services", () => {
     delete (globalThis as typeof globalThis & { _aoServicesInit?: unknown })._aoServicesInit;
   });
 
-  it("registers the OpenCode agent plugin with web services", async () => {
+  it("registers the Claude Code agent plugin with web services", async () => {
     const { getServices } = await import("../lib/services");
 
     await getServices();
 
-    expect(mockRegister).toHaveBeenCalledWith(opencodePlugin);
+    expect(mockRegister).toHaveBeenCalledWith(claudePlugin);
   });
 
   it("caches initialized services across repeated calls", async () => {

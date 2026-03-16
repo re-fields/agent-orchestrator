@@ -23,7 +23,6 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm -r --filter '!@composio/ao-web' build && changeset publish",
-    "prepare": "husky",
     "postinstall": "node scripts/rebuild-node-pty.js"
   },
   "devDependencies": {
@@ -32,7 +31,6 @@
     "@types/node": "^25.2.3",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.1.8",
-    "husky": "^9.1.7",
     "prettier": "^3.8.1",
     "typescript-eslint": "^8.55.0"
   }
